@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mapa de viajes</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>Mi mapa de viajes</h1>
+        <p>Marca países visitados o capitales de provincia de España y revisa tu progreso.</p>
+      </header>
+
+      <section class="controls" aria-label="Controles de selección">
+        <div class="mode-toggle" role="tablist" aria-label="Tipo de mapa">
+          <button class="tab is-active" data-mode="countries" role="tab" aria-selected="true">Países</button>
+          <button class="tab" data-mode="spain" role="tab" aria-selected="false">Ciudades España</button>
+        </div>
+
+        <div class="search-group">
+          <label for="location-search">Buscar y añadir</label>
+          <div class="search-inline">
+            <input id="location-search" list="location-options" placeholder="Escribe un país o capital..." />
+            <datalist id="location-options"></datalist>
+            <button id="add-search" class="btn">Añadir</button>
+          </div>
+        </div>
+
+        <button id="reset-btn" class="btn btn-danger">Reiniciar selección</button>
+      </section>
+
+      <section id="map" aria-label="Mapa interactivo"></section>
+
+      <section class="stats" aria-live="polite">
+        <h2>Resumen</h2>
+        <div class="stats-grid">
+          <article>
+            <span class="kpi-label">Seleccionados</span>
+            <strong id="selected-count">0</strong>
+          </article>
+          <article>
+            <span class="kpi-label">Total</span>
+            <strong id="total-count">0</strong>
+          </article>
+          <article>
+            <span class="kpi-label">Porcentaje</span>
+            <strong id="percent">0%</strong>
+          </article>
+        </div>
+        <p id="selection-list" class="selection-list">Todavía no has seleccionado ubicaciones.</p>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
